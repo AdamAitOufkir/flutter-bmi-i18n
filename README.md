@@ -1,4 +1,4 @@
-# 📱 Flutter BMI Calculator – Internationalization (i18n)
+# Flutter BMI Calculator - Internationalization (i18n)
 
 This project is a **BMI Calculator built with Flutter**, supporting three languages:
 
@@ -10,7 +10,7 @@ It uses **Flutter's localization system**, **ARB translation files**, and a cust
 
 ---
 
-## 📁 Folder Structure (i18n Focus)
+## Folder Structure (i18n Focus)
 
 ```
 /lib
@@ -24,7 +24,7 @@ It uses **Flutter's localization system**, **ARB translation files**, and a cust
 ├── history_screen.dart
 ```
 
-## 🧩 Component Diagram
+## Component Diagram
 
 This diagram shows the main components involved in the internationalization implementation:
 
@@ -39,11 +39,11 @@ This diagram shows the main components involved in the internationalization impl
 
 ---
 
-## 🌍 Internationalization: How It Works
+## Internationalization: How It Works
 
 This section explains the complete internationalization process in the app, from translation resources to runtime usage, with a process diagram for clarity.
 
-1. **Created `l10n.yaml` to configure Flutter's localization system.**  
+1. **Created `l10n.yaml` to configure Flutter's localization system.**
    This file tells Flutter where to find your ARB translation files, which file is the template, and what to name the generated Dart localization class. Example:
 
    ```yaml
@@ -68,7 +68,7 @@ This section explains the complete internationalization process in the app, from
 
    - All user-facing text in the app is referenced by these keys, ensuring consistency and easy updates.
 
-3. **Ran Flutter code generation to auto-generate the `AppLocalizations` class.**  
+3. **Ran Flutter code generation to auto-generate the `AppLocalizations` class.**
    This step creates a Dart class that provides access to all your translations in a type-safe way. Run:
 
    ```sh
@@ -93,6 +93,10 @@ This section explains the complete internationalization process in the app, from
 
 ---
 
+### How the app remembers your language
+
+![Flowchart showing locale loading, language switching and persistence](diagrams/process.png)
+
 ## Sequence Diagram
 
 This sequence diagram outlines the exact implementation steps taken by the developer:
@@ -101,55 +105,30 @@ This sequence diagram outlines the exact implementation steps taken by the devel
 
 ---
 
-## 🚀 Setup and Running the Project
+## Setup and Running the Project
 
 ### Prerequisites
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (version ^3.7.2)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) with a Dart SDK compatible with `^3.7.2`
 - [Git](https://git-scm.com/downloads)
 - [Firebase account](https://firebase.google.com/)
 - A code editor (VS Code, Android Studio, etc.)
 
-### Clone from GitHub
+### Clone and install
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/bmifirebase.git
-   cd bmifirebase
-   ```
+```bash
+git clone https://github.com/AdamAitOufkir/flutter-bmi-i18n.git
+cd flutter-bmi-i18n
+flutter pub get
+```
 
-### Firebase Setup
+### Firebase setup
 
-1. Create a new Firebase project at [firebase.google.com](https://console.firebase.google.com/)
-2. Enable Authentication (Email/Password)
-3. Create a Cloud Firestore database
-4. Add your app to Firebase (Android, iOS, Web)
-   - For Android: Download `google-services.json` to `android/app/`
-   - For iOS: Download `GoogleService-Info.plist` to `ios/Runner/`
-   - For web: Add the Firebase configuration in `web/index.html`
-5. Set up Firebase configuration files:
+Create a Firebase project for local testing. Enable email and password sign-in, create a Cloud Firestore database, and run `flutterfire configure` for the platforms you want to test. The app imports the generated `lib/firebase_options.dart`. The [example configuration](lib/firebase_options_example.dart) shows the expected structure.
 
-   - Copy `firebase_options_example.dart` to `firebase_options.dart` and update with your actual Firebase values
-   - Copy `firebase.json.example` to `firebase.json` and update with your settings
-   - Copy `google-services.json.example` to `android/app/google-services.json` (for Android) and update with actual values
+Use a test account and sample measurements. Set Firestore rules so users can access only their own history. Keep any local service account credentials and platform configuration out of commits.
 
-6. Generate Firebase options file (if needed):
-   ```bash
-   flutterfire configure
-   ```
-
-### Project Setup
-
-1. Install dependencies:
-
-   ```bash
-   flutter pub get
-   ```
-
-2. Generate localization files:
-   ```bash
-   flutter gen-l10n
-   ```
+Run `flutter gen-l10n` after editing the translation files.
 
 ### Running the App
 
@@ -188,57 +167,3 @@ flutter build macos
 ```
 
 ---
-
-## 📋 Publishing to GitHub
-
-1. Create a new repository on GitHub
-2. Initialize Git in your local project (if not already initialized):
-
-   ```bash
-   git init
-   ```
-
-3. Before pushing to GitHub, make sure sensitive files are excluded:
-
-   The repository includes example configuration files with placeholder values:
-
-   - `lib/firebase_options_example.dart`
-   - `firebase.json.example`
-   - `android/app/google-services.json.example`
-
-   The `.gitignore` file is configured to exclude the actual configuration files:
-
-   - `lib/firebase_options.dart`
-   - `firebase.json`
-   - `android/app/google-services.json`
-   - `ios/Runner/GoogleService-Info.plist`
-   - `macos/Runner/GoogleService-Info.plist`
-
-4. Add all files to staging:
-
-   ```bash
-   git add .
-   ```
-
-5. Commit the changes:
-
-   ```bash
-   git commit -m "Initial commit"
-   ```
-
-6. Add the remote GitHub repository:
-
-   ```bash
-   git remote add origin https://github.com/yourusername/bmifirebase.git
-   ```
-
-7. Push to GitHub:
-   ```bash
-   git push -u origin master
-   ```
-
-> **IMPORTANT:** Never commit your actual Firebase credentials to a public repository. The example files with placeholders are safe to push, but the actual configuration files containing API keys and credentials should remain local only.
-
----
-
-![Process Diagram](./diagrams/process.png)
